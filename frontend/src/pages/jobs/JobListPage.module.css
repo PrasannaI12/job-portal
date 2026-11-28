@@ -1,9 +1,15 @@
 .jobListingContainer {
   margin: 23px auto;
-  width: calc(100% - 800px);
+  width: calc(100% - 900px);
 }
 
 .listItem {
   margin-bottom: 16px;
   display: list-item;
+}
+
+.jobsNum {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
 }

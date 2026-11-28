@@ -1,0 +1,15 @@
+.jobContainer {
+  width: 700px;
+  margin: 0 auto;
+}
+
+.bannerBg {
+  background: linear-gradient(180deg, #e7e7f1 .62%, rgba(231, 231, 241, 0) 95.76%);
+  min-height: 432px;
+  width: 100%;
+  position: relative;
+  background-size: 100% 432px;
+  background-repeat: no-repeat;
+  padding-top: 78px;
+  padding-bottom: 78px;
+}

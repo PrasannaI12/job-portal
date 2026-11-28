@@ -1,0 +1,100 @@
+.jobDescContainer {
+  background-color: #fff;
+  margin-top: 16px;
+  box-shadow: 0 6px 12px rgba(30, 10, 58, .09);
+  border-radius: 20px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.jobDescContainer h2 {
+  color: #121224;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.mainDetails {
+  margin-top: 10px;
+  line-height: 20px;
+  color: #474d6a;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.mainDetails strong {
+  color: #121224;
+}
+
+.mainDetails ul {
+  margin-left: 1em;
+  margin-top: 1em;
+  padding-left: 1em;
+  margin-bottom: 1em;
+}
+
+.otherDetails {
+  margin-top: 20px;
+  line-height: 1;
+}
+
+.details {
+  margin-top: 8px;
+}
+
+.otherDetails .details label {
+  color: #121224;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.otherDetails .details span {
+  color: #474d6a;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.educationDetails {
+  margin-top: 20px;
+  line-height: 1;
+}
+
+.jobDescContainer .heading {
+  color: #121224;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.jobDescContainer .educationDetails .details {
+  margin-top: 8px;
+}
+
+.jobDescContainer .educationDetails .details>label {
+  color: #121224;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.jobDescContainer .educationDetails .details>span {
+  color: #474d6a;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.descFooter {
+  margin-top: 20px;
+  border-top: 1px solid #e7e7f1;
+  padding-top: 20px;
+}
+
+.descFooter a {
+  margin-right: 10px;
+  font-size: 26px;
+}
+
+

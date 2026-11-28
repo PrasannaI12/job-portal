@@ -7,23 +7,24 @@ const HomePage = () => {
   const companies = [
     {
       image: "src/assets/Amazon_logo.png",
-      title: "Amazon",
-      text: "World's largest internet company.",
+      companyName: "Amazon",
+      companyOverview: "World's largest internet company.",
     },
     {
       image: "src/assets/acn_logo.jpg",
-      title: "Accenture",
-      text: "Global leader in technology services.",
+      companyName: "Accenture",
+      companyOverview: "Global leader in technology services.",
     },
     {
       image: "src/assets/Google__G__logo.svg",
-      title: "Google",
-      text: "Trusted global solutions company.",
+      companyName: "Google",
+      companyOverview: "Trusted global solutions company.",
     },
     {
       image: "src/assets/1280px-Infosys_logo.svg.webp",
-      title: "Infosys",
-      text: "Global leader in next-gen digital services & consulting.",
+      companyName: "Infosys",
+      companyOverview:
+        "Global leader in next-gen digital services & consulting.",
     },
   ];
 

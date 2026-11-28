@@ -8,6 +8,8 @@ import LoginPage from "./pages/auth/LoginPage";
 import Header from "./components/Header";
 import CompanyListPage from "./pages/companies/CompanyListPage";
 import JobListPage from "./pages/jobs/JobListPage";
+import JobCardDetail from "./components/JobCardDetail";
+import JobDetailPage from "./pages/jobs/JobDetailPage";
 
 function App() {
   return (
@@ -18,6 +20,7 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/companies" element={<CompanyListPage />} />
             <Route path="/jobs" element={<JobListPage />} />
+            <Route path="/jobs/:id" element={<JobDetailPage />} />
           </Route>
           <Route
             path="/register"

@@ -1,0 +1,232 @@
+.jobHeaderContainer {
+  width: 100%;
+  box-shadow: 0 6px 12px rgba(30, 10, 58, .04);
+  border-radius: 20px;
+  padding: 24px;
+  background-color: #fff;
+}
+
+.headerContainer {
+  position: relative;
+}
+
+.topHead {
+  width: 508px;
+  display: inline-block;
+}
+
+.headerTitle {
+  color: #121224;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 23px;
+}
+
+.headerCompName {
+  max-height: 22px;
+  display: inline-block;
+}
+
+.headerCompName a {
+  margin-top: 4px;
+  color: #474d6a;
+  margin-right: 12px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 18px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ratingWrapper {
+  display: inline-flex;
+}
+
+.rating {
+  color: #657095;
+  margin-right: 5px;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 15px;
+}
+
+.reviews {
+  color: #657095;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 15px;
+  position: relative;
+  margin-left: 5px;
+}
+
+.reviews::before {
+  position: absolute;
+  height: 10px;
+  border: none;
+  width: 1px;
+  border-radius: 1px;
+  background: #e7e7f1;
+  top: 3px;
+  left: -5px;
+  content: "";
+}
+
+.compBannerLink {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 70px;
+  height: 70px;
+  border-radius: 18px;
+}
+
+.compBanner {
+  color: transparent;
+  width: 70px;
+  height: 70px;
+  border: 1px solid #e7e7f1;
+  border-radius: 18px;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.stylesLeft {
+  display: inline-block;
+  width: 450px;
+  vertical-align: top;
+}
+
+.expSalaryContainer {
+  display: flex;
+  margin-top: 18px;
+  align-items: center;
+}
+
+.expDiv {
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+}
+
+.iconBag {
+  margin-right: 6px;
+  text-align: center;
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+  line-height: 18px;
+  color: #657095;
+}
+
+.expDiv span {
+  color: #474d6a;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.greySeparator {
+  width: 1px;
+  height: 14px;
+  background-color: #e7e7f1;
+  margin-left: 20px;
+  margin-right: 10px;
+}
+
+.salary {
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+}
+
+.salaryIcon {
+  margin-right: 6px;
+  text-align: center;
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+  line-height: 18px;
+  color: #657095;
+}
+
+.salary span {
+  color: #474d6a;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.wfhmode {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.wfhPinIcon {
+  margin-right: 6px;
+  text-align: center;
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+  line-height: 18px;
+  color: #657095;
+}
+
+.wfhmode span {
+  color: #474d6a;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.loc {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.locationIcon {
+  margin-right: 6px;
+  text-align: center;
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+  line-height: 18px;
+  color: #657095;
+}
+
+.location {
+  width: 375px;
+  color: #474d6a;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.bottomPart {
+  border-top: 1px solid #e7e7f1;
+  padding-top: 18px;
+  margin-top: 18px;
+}
+
+.jdStats {
+  display: flex;
+  flex-wrap: wrap;
+  
+  justify-content: space-between;
+}
+
+.stat label {
+  color: #474d6a;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.stat span {
+  color: #121224;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 18px;
+}

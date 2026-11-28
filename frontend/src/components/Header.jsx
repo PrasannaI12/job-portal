@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import styles from "./Header.module.css";
 import { useEffect, useState } from "react";
+import jobLogo from "../assets/job-search.png";
 
 const Header = () => {
   const location = useLocation();
@@ -27,11 +28,7 @@ const Header = () => {
     >
       <div className={`col-md-3 mb-2 mb-md-0 ${styles.logoDiv}`}>
         <Link to="/">
-          <img
-            src="src\assets\job-search.png"
-            alt="job-portal logo"
-            className={styles.logo}
-          />
+          <img src={jobLogo} alt="job-portal logo" className={styles.logo} />
         </Link>
       </div>
       <ul

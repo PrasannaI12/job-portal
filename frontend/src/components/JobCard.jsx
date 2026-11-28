@@ -3,14 +3,21 @@ import { MdOutlineWorkOutline } from "react-icons/md";
 import { GrLocation } from "react-icons/gr";
 import { CgNotes } from "react-icons/cg";
 import { FaRegBookmark } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 
-const JobCard = () => {
+const JobCard = ({ job }) => {
+  const navigate = useNavigate();
+
+  const handleCardClick = () => {
+    navigate(`/jobs/${job.id}`);
+  };
+
   return (
-    <div className={styles.layoutWrapper}>
+    <div className={styles.layoutWrapper} onClick={handleCardClick}>
       <div className={styles.row1}>
         <h2>
           <a href="#" className={styles.title}>
-            Financial Controller
+            {job.title}
           </a>
         </h2>
         <span className={styles.imagewrap}>
@@ -43,7 +50,7 @@ const JobCard = () => {
             title="Hybrid - Pune, Mumbai (All Areas)"
             className={styles.locWdth}
           >
-            Hybrid - Pune, Mumbai (All Areas)
+            {job.location}
           </span>
         </span>
       </div>
@@ -52,10 +59,7 @@ const JobCard = () => {
           <span className={styles.descIcon}>
             <CgNotes />
           </span>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Est, soluta?
-          Eos, nam aut placeat saepe eligendi ipsa alias porro qui nostrum.
-          Voluptatum perspiciatis quisquam voluptatem deleniti nihil nesciunt
-          ipsum quidem.
+          {job.description}
         </span>
       </div>
       <div className={styles.row5}>
