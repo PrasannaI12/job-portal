@@ -1,0 +1,28 @@
+.socialMediaContainer {
+  border: 1px solid #e7e7f1;
+  border-radius: 10px;
+  padding: 20px;
+  width: 100%;
+}
+
+.socialMediaContainer .title {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 20px;
+  color: #121224;
+}
+
+.socialMediaContainer .iconWrapper {
+  display: flex;
+  margin-top: 20px;
+}
+
+.socialMediaContainer .iconWrapper .icon {
+  margin-right: 10px;
+}
+
+.socialMediaContainer .iconWrapper .icon img {
+  border-radius: 4px;
+  height: 26px;
+  width: 26px;
+}

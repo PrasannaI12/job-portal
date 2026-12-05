@@ -33,9 +33,10 @@ public class JobPostController {
 
     @GetMapping
     public ResponseEntity<List<JobPostResponseDto>> getAllJobs(
-            @RequestParam(required = false) String keyword
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) Long companyId
     ) {
-        return ResponseEntity.ok(jobPostService.getAllJobs(keyword));
+        return ResponseEntity.ok(jobPostService.getAllJobs(keyword, companyId));
     }
 
     @GetMapping("/{jobId}")

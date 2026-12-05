@@ -3,7 +3,6 @@ package com.example.jobportal.service.impl;
 import com.example.jobportal.dto.CompanyCreationDto;
 import com.example.jobportal.dto.CompanyResponseDto;
 import com.example.jobportal.entity.Company;
-import com.example.jobportal.entity.Role;
 import com.example.jobportal.entity.User;
 import com.example.jobportal.exception.BadRequestException;
 import com.example.jobportal.exception.ResourceNotFoundException;
@@ -71,6 +70,16 @@ public class CompanyServiceImpl implements CompanyService {
         company.setWebsite(dto.website());
         company.setEmployees(dto.employees());
         company.setLocation(dto.location());
+        company.setLogoUrl(dto.logoUrl());
+        company.setRating(dto.rating());
+        company.setReviewCount(dto.reviewCount());
+        company.setAddDesc(dto.addDesc());
+        company.setBannerUrl(dto.bannerUrl());
+        company.setTagLine(dto.tagLine());
+        company.setTags(dto.tags());
+        company.setFollowers(dto.followers());
+        company.setFounded(dto.founded());
+        company.setVideoId(dto.videoId());
         Company updatedCompany = companyRepository.save(company);
         return updateMapper.toDto(updatedCompany);
     }

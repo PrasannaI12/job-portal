@@ -20,4 +20,6 @@ public interface JobApplicationRepository extends JpaRepository<JobApplication, 
     List<JobApplication> findAllBySeekerId(@Param("seekerId") Long seekerId);
 
     List<JobApplication> findAllByJobPostId(Long jobPostId);
+
+    Long countByJobPostId(Long jobPostId);
 }

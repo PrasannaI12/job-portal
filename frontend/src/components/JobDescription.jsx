@@ -3,7 +3,29 @@ import { FaSquareFacebook } from "react-icons/fa6";
 import { FaSquareXTwitter } from "react-icons/fa6";
 import { FaLinkedin } from "react-icons/fa";
 
-const JobDescription = () => {
+const JobDescription = ({ job }) => {
+  const formatKeySkills = () => {
+    const skills = job.requiredSkills;
+    let keySkills = "";
+    for (const skill of skills) {
+      if (skill === skills.at(-1)) {
+        keySkills += skill;
+      } else {
+        keySkills += `${skill} | `;
+      }
+    }
+    return keySkills;
+  };
+
+  const roles = job?.rolesAndResponsibilities;
+  const mustHaves = job.mustHave;
+
+  const formatEmpType = () => {
+    let empType = job.employmentType;
+    let str = empType.toLowerCase();
+    return ` ${empType.charAt(0)}${str.slice(1)}`;
+  };
+
   return (
     <section className={styles.jobDescContainer}>
       <div>
@@ -11,72 +33,59 @@ const JobDescription = () => {
       </div>
       <div className={styles.mainDetails}>
         <br />
-        <p>
-          We are hiring C++ Developers with 1-3 years of hands-on software
-          development experience for Bangalore. <br />
-          Candidates should have strong development experience in C++, C and
-          UNIX/Linux environments, with hands-on programming, debugging and
-          application development experience.
-        </p>
+        <p>{job.description}</p>
         <br />
         <p>
-          <strong>Key Skills: </strong>C++ | C | UNIX | Linux | OOP | Data
-          Structures | Multithreading | STL | Debugging | Software Development
+          <strong>Key Skills: </strong>
+          {formatKeySkills()}
         </p>
         <p>
           <br />
           <strong>Roles & Responsibilities</strong>
         </p>
         <ul>
-          <li>Develop and maintain applications using C/C++</li>
-          <li>Work in UNIX/Linux environments</li>
-          <li>Write efficient, maintainable and reusable C++ code</li>
-          <li>Work with OOP, Data Structures and STL</li>
-          <li>Debug and troubleshoot application issues</li>
-          <li>Participate in development, testing and defect fixing</li>
-          <li>
-            Collaborate with technical teams throughout the development
-            lifecycle
-          </li>
+          {roles.map((role) => (
+            <li key={role}>{role}</li>
+          ))}
         </ul>
         <br />
         <p>
           <strong>Must Have: </strong>
           <br />
-          1-2 years of relevant Java development experience <br />
-          Strong hands-on experience in Java + Spring Boot
+          {mustHaves.map((mustHave) => (
+            <span key={mustHave} style={{ display: "block" }}>
+              {mustHave}
+            </span>
+          ))}
         </p>
       </div>
       <div className={styles.otherDetails}>
         <div className={styles.details}>
           <label>Role:</label>
-          <span> Back End Developer</span>
+          <span> {job.role}</span>
         </div>
         <div className={styles.details}>
           <label>Industry Type:</label>
-          <span> IT Services & Consulting</span>
+          <span> {job.industryType}</span>
         </div>
         <div className={styles.details}>
           <label>Department:</label>
-          <span> Engineering - Software & QA</span>
+          <span> {job.department}</span>
         </div>
         <div className={styles.details}>
           <label>Employment Type: </label>
-          <span> Full Time, Permanent</span>
+          <span>{formatEmpType()}</span>
         </div>
         <div className={styles.details}>
           <label>Role Category: </label>
-          <span> Software Development</span>
+          <span> {job.roleCategory}</span>
         </div>
       </div>
       <div className={styles.educationDetails}>
         <div className={styles.heading}>Education</div>
         <div className={styles.details}>
           <label>UG: </label>
-          <span>
-            {" "}
-            B.Tech / B.E. in Any Specialization, B.C.A. in Any Specialization
-          </span>
+          <span> {job.education}</span>
         </div>
         <div className={styles.details}>
           <label>PG: </label>

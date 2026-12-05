@@ -5,12 +5,51 @@ import { CgNotes } from "react-icons/cg";
 import { FaRegBookmark } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 
+export function timeAgo(timestamp) {
+  if (!timestamp) return "";
+
+  const past = new Date(timestamp);
+  const now = new Date();
+  const diffInSeconds = Math.floor((now - past) / 1000);
+
+  if (diffInSeconds < 60) {
+    return "Just now";
+  }
+  const intervals = [
+    { label: "year", seconds: 31536000 },
+    { label: "month", seconds: 2592000 },
+    { label: "week", seconds: 604800 },
+    { label: "day", seconds: 86400 },
+    { label: "hour", seconds: 3600 },
+    { label: "minute", seconds: 60 },
+  ];
+
+  const rtf = new Intl.RelativeTimeFormat("en", { numeric: "always" });
+  for (const interval of intervals) {
+    const count = Math.floor(diffInSeconds / interval.seconds);
+    if (count >= 1) {
+      return rtf.format(-count, interval.label);
+    }
+  }
+  return "Just now";
+}
+
 const JobCard = ({ job }) => {
   const navigate = useNavigate();
 
   const handleCardClick = () => {
-    navigate(`/jobs/${job.id}`);
+    navigate(`/jobs/${job.id}`, { state: { job } });
   };
+
+  function trimExp() {
+    let expStr = job.experience;
+    if (expStr === null) {
+      expStr = "0";
+    }
+    return expStr.replaceAll(" ", "");
+  }
+  const exp = trimExp();
+  const skills = job.requiredSkills;
 
   return (
     <div className={styles.layoutWrapper} onClick={handleCardClick}>
@@ -22,7 +61,7 @@ const JobCard = ({ job }) => {
         </h2>
         <span className={styles.imagewrap}>
           <img
-            src="src/assets/Google__G__logo.svg"
+            src={job.companyLogoUrl}
             alt="Google logo"
             className={styles.logoImage}
           />
@@ -30,7 +69,7 @@ const JobCard = ({ job }) => {
       </div>
       <div className={styles.row2}>
         <a href="#" className={styles.compName}>
-          Capgemini
+          {job.companyName}
         </a>
       </div>
       <div className={styles.row3}>
@@ -39,7 +78,7 @@ const JobCard = ({ job }) => {
             <MdOutlineWorkOutline />
           </span>
           <span title="4-9 Yrs" className={styles.expwdth}>
-            4-9 Yrs
+            {exp} Yrs
           </span>
         </span>
         <span className={styles.locWrap}>
@@ -64,15 +103,15 @@ const JobCard = ({ job }) => {
       </div>
       <div className={styles.row5}>
         <ul className={styles.tags}>
-          <li className={styles.tagLi}>Forecasting</li>
-          <li className={styles.tagLi}>Forecasting</li>
-          <li className={styles.tagLi}>Forecasting</li>
-          <li className={styles.tagLi}>Forecasting</li>
-          <li className={styles.tagLi}>Forecasting</li>
+          {skills.map((skill) => (
+            <li key={skill} className={styles.tagLi}>
+              {skill}
+            </li>
+          ))}
         </ul>
       </div>
       <div className={styles.row6}>
-        <span className={styles.jobPostDay}>3 days ago</span>
+        <span className={styles.jobPostDay}>{timeAgo(job.createdAt)}</span>
         <span className={styles.saveJobTag} role="button">
           <FaRegBookmark className={styles.saveIcon} />
           Save

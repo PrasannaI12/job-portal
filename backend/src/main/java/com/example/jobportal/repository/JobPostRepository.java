@@ -16,10 +16,14 @@ public interface JobPostRepository extends JpaRepository<JobPost, Long> {
     @Query(value = """
             SELECT j.* FROM job_posts j
             JOIN companies c ON j.company_id = c.id
-            WHERE LOWER(j.title) LIKE LOWER(CONCAT('%', :keyword, '%'))
-            OR LOWER(j.description) LIKE LOWER(CONCAT('%', :keyword, '%'))
-            OR LOWER(c.company_name) LIKE LOWER(CONCAT('%', :keyword, '%'))
-            OR LOWER(CAST(j.required_skills AS text)) LIKE LOWER(CONCAT('%', :keyword, '%'))
+            WHERE (:companyId IS NULL OR j.company_id = :companyId)
+              AND (
+                  :keyword IS NULL
+                  OR LOWER(j.title) LIKE LOWER(CONCAT('%', :keyword, '%'))
+                  OR LOWER(j.description) LIKE LOWER(CONCAT('%', :keyword, '%'))
+                  OR LOWER(c.company_name) LIKE LOWER(CONCAT('%', :keyword, '%'))
+                  OR LOWER(CAST(j.required_skills AS text)) LIKE LOWER(CONCAT('%', :keyword, '%'))
+              )
             """, nativeQuery = true)
-    List<JobPost> searchByKeyword(@Param("keyword") String keyword);
+    List<JobPost> searchJobs(@Param("keyword") String keyword, @Param("companyId") Long companyId);
 }

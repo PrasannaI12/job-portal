@@ -13,6 +13,14 @@ public record JobPostCreationDto(
         EmploymentType employmentType,
         String education,
         Integer salary,
-        String location
+        String location,
+        String experience,
+        Integer openings,
+        List<String> rolesAndResponsibilities,
+        List<String> mustHave,
+        String role,
+        String industryType,
+        String department,
+        String roleCategory
 ) {
 }

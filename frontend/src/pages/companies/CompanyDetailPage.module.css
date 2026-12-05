@@ -1,0 +1,242 @@
+.companyPageHeader {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 104px;
+}
+
+.banner {
+  height: calc(25vw - 20px);
+  min-height: 300px;
+  max-height: 500px;
+}
+
+.imageWrapper {
+  height: 25vw;
+  position: absolute;
+  min-height: 320px;
+  max-height: 520px;
+}
+
+.imageWrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.converGradient {
+  position: absolute;
+  width: 100%;
+  background: linear-gradient(180.69deg,hsla(0,0%,100%,.0001) 33.7%,rgba(6,12,47,.4) 86.94%,rgba(6,12,47,.4) 97.53%);
+  bottom: 0;
+  height: 412px;
+}
+
+.companyPageBodyHeader {
+  border-radius: 28px 28px 0 0;
+  background: #f8f9fa;
+  z-index: 2;
+  height: auto;
+  position: relative;
+}
+
+.companyPageBody {
+  width: 1120px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.companyInfoContainer {
+  position: relative;
+  min-height: 150px;
+}
+
+.companyPhoto {
+  position: absolute;
+  top: -42px;
+}
+
+.companyPhotoWrapper {
+  height: 160px;
+  width: 160px;
+  border: 2px solid #e7e7f1;
+  border-radius: 26px;
+  overflow: hidden;
+}
+
+.companyPhoto .companyPhotoWrapper img {
+  height: 100%;
+  width: 100%;
+}
+
+.companyInfo {
+  position: relative;
+  left: 180px;
+  max-width: 633px;
+  padding-top: 20px;
+}
+
+.headingLine {
+  display: flex;
+  align-items: center;
+}
+
+.headCont {
+  color: #121224;
+  max-width: 71%;
+  line-height: 31px;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.companyInfoRnr {
+  padding-left: 12px;
+  color: #717b9e;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 5px;
+}
+
+.companyInfoRnr span {
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 700;
+}
+
+.verticalSeparator {
+  background-color: #e7e7f1;
+  width: 1px;
+  height: 10px;
+  border-radius: 1px;
+  margin: 0 5px;
+}
+
+.reviews {
+  color: #979ec2;
+  max-width: 105px;
+}
+
+.companyInfoContainer .companyInfo .tagline {
+  padding-top: 10px;
+  color: #474d6a;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.companyInfoContainer .companyInfo .companyInfoTags {
+  padding-top: 10px;
+  max-height: 75px;
+  overflow: hidden;
+  max-width: 633px;
+}
+
+.companyInfoContainer .companyInfo .companyInfoTags .chips {
+  display: inline-block;
+  color: #474d6a;
+  padding: 5px 8px;
+  border: 1px solid #e7e7f1;
+  box-sizing: border-box;
+  border-radius: 50px;
+  margin-bottom: 8px;
+  margin-right: 10px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.companyInfoContainer .followButtonContainer {
+  height: 0;
+  position: absolute;
+  right: 0;
+  top: 21px;
+}
+
+.followCont {
+  display: flex;
+  align-items: center;
+}
+
+.followCont .followers {
+  color: #717b9e;
+  padding-left: 8px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.followCont .followButton {
+  cursor: pointer;
+  margin-left: 20px;
+  padding: 12px 24px;
+  background: #275df5;
+  border-radius: 30px;
+  color: #fff;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  vertical-align: text-top;
+}
+
+.followCont .plus {
+  color: #fff;
+  font-size: 16px;
+  margin-right: 4px;
+  margin-top: 1px;
+  line-height: 1;
+}
+
+.followCont .plus::before {
+  content: "+";
+  vertical-align: top;
+}
+
+.tabsContainer .tabListWrapper {
+  display: flex;
+}
+
+.tabsContainer .tabListWrapper .tabList {
+  padding-top: 24px;
+  height: 54px;
+  box-sizing: border-box;
+  display: flex;
+}
+
+.tabsContainer .tabListWrapper .tabList .tabListItem {
+  display: inline-block;
+  margin-right: 30px;
+  padding: 0 12px;
+  color: #717b9e;
+  font-size: 18px;
+  line-height: 23px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tabsContainer .tabListWrapper .tabList .tabListActive {
+  position: relative;
+  font-weight: 700;
+  color: #121224;
+}
+
+.tabsContainer .tabListWrapper .tabList .tabListActive::after {
+  content: "";
+  position: absolute;
+  background-color: #121224;
+  width: 100%;
+  height: 3px;
+  top: 27px;
+  left: 0;
+  border-radius: 10px 10px 0 0;
+}
+
+.tabsContainer .partition {
+  width: 100%;
+  border-width: 0;
+  color: #eee;
+  background-color: #eee;
+  height: 1px;
+  margin: 0;
+}

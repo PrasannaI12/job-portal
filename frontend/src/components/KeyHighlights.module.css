@@ -1,0 +1,53 @@
+.keyHighlights {
+  padding: 20px;
+  margin-bottom: 16px;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #e7e7f1;
+  border-radius: 10px;
+}
+
+.keyHighlights .keyHighlightsTitle {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 20px;
+  color: #121224;
+}
+
+.keyHighlights .keyHighlightsBody .commonCard {
+  display: flex;
+  padding-top: 22px;
+  align-items: center;
+}
+
+.keyHighlights .keyHighlightsBody .commonCard .commonCardIcon {
+  width: 48px;
+  height: 48px;
+  text-align: center;
+}
+
+.keyHighlights .keyHighlightsBody .commonCard .commonCardIcon img {
+  width: 46px;
+  height: 46px;
+  border-radius: 100px;
+  border: 1px solid e7e7f1;
+}
+
+.keyHighlights .keyHighlightsBody .commonCard .commonCardDesc {
+  padding-left: 10px;
+}
+
+.keyHighlights .keyHighlightsBody .name {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 18px;
+  color: #121224;
+}
+
+.keyHighlights .keyHighlightsBody .label {
+  margin-top: 6px;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 15px;
+  color: #979ec2;
+}

@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import styles from "./Header.module.css";
 import { useEffect, useState } from "react";
-import jobLogo from "../assets/job-search.png";
+import jobLogo from "../../public/images/job-search.png";
 
 const Header = () => {
   const location = useLocation();

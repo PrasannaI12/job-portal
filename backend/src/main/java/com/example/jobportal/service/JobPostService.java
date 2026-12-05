@@ -9,7 +9,7 @@ public interface JobPostService {
 
     JobPostResponseDto createJob(Long userId, JobPostCreationDto dto);
 
-    List<JobPostResponseDto> getAllJobs(String keyword);
+    List<JobPostResponseDto> getAllJobs(String keyword, Long companyId);
 
     JobPostResponseDto getJobById(Long jobId);
 

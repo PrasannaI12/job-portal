@@ -24,7 +24,17 @@ public class UserUpdateMapper {
                 company.getHeadquarters(),
                 company.getWebsite(),
                 company.getEmployees(),
-                company.getLocation()
+                company.getLocation(),
+                company.getLogoUrl(),
+                company.getRating(),
+                company.getReviewCount(),
+                company.getAddDesc(),
+                company.getBannerUrl(),
+                company.getTagLine(),
+                company.getTags(),
+                company.getFollowers(),
+                company.getFounded(),
+                company.getVideoId()
         );
     }
 
@@ -36,7 +46,15 @@ public class UserUpdateMapper {
                 jobPost.getEmploymentType(),
                 jobPost.getEducation(),
                 jobPost.getSalary(),
-                jobPost.getLocation()
+                jobPost.getLocation(),
+                jobPost.getExperience(),
+                jobPost.getOpening(),
+                jobPost.getRolesAndResponsibilities(),
+                jobPost.getMustHave(),
+                jobPost.getRole(),
+                jobPost.getIndustryType(),
+                jobPost.getDepartment(),
+                jobPost.getRoleCategory()
         );
     }
 }

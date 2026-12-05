@@ -34,8 +34,9 @@ const CompanyListPage = () => {
     return () => controller.abort();
   }, []);
 
-  if (loading) return <p>Loading companies...</p>;
-  if (error) return <p>Error: {error}</p>;
+  if (loading) return <p className="text-center my-5">Loading companies...</p>;
+  if (error)
+    return <p className=" text-danger text-center my-5">Error: {error}</p>;
 
   return (
     <div className="container">

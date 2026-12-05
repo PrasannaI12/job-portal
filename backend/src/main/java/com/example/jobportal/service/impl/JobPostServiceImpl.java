@@ -47,13 +47,9 @@ public class JobPostServiceImpl implements JobPostService {
     }
 
     @Override
-    public List<JobPostResponseDto> getAllJobs(String keyword) {
-        List<JobPost> jobs;
-        if (keyword != null && !keyword.isBlank()) {
-            jobs = jobPostRepository.searchByKeyword(keyword.trim());
-        } else {
-            jobs = jobPostRepository.findAll();
-        }
+    public List<JobPostResponseDto> getAllJobs(String keyword, Long companyId) {
+        String cleanKeyword = (keyword != null && !keyword.isBlank()) ? keyword.trim() : null;
+        List<JobPost> jobs = jobPostRepository.searchJobs(cleanKeyword, companyId);
         return jobs.stream()
                 .map(mapper::toDto)
                 .toList();
@@ -85,6 +81,14 @@ public class JobPostServiceImpl implements JobPostService {
         jobPost.setEducation(dto.education());
         jobPost.setSalary(dto.salary());
         jobPost.setLocation(dto.location());
+        jobPost.setExperience(dto.experience());
+        jobPost.setOpening(dto.openings());
+        jobPost.setRolesAndResponsibilities(dto.rolesAndResponsibilities());
+        jobPost.setMustHave(dto.mustHave());
+        jobPost.setRole(dto.role());
+        jobPost.setIndustryType(dto.industryType());
+        jobPost.setDepartment(dto.department());
+        jobPost.setRoleCategory(dto.roleCategory());
         JobPost updatedJobPost = jobPostRepository.save(jobPost);
         return updateMapper.toDto(updatedJobPost);
     }

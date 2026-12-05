@@ -10,39 +10,39 @@ import CompanyListPage from "./pages/companies/CompanyListPage";
 import JobListPage from "./pages/jobs/JobListPage";
 import JobCardDetail from "./components/JobCardDetail";
 import JobDetailPage from "./pages/jobs/JobDetailPage";
+import CompanyDetailPage from "./pages/companies/CompanyDetailPage";
 
 function App() {
   return (
-    <>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<MainLayout />}>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/companies" element={<CompanyListPage />} />
-            <Route path="/jobs" element={<JobListPage />} />
-            <Route path="/jobs/:id" element={<JobDetailPage />} />
-          </Route>
-          <Route
-            path="/register"
-            element={
-              <>
-                <RegisterHeader />
-                <RegisterPage />
-              </>
-            }
-          />
-          <Route
-            path="/login"
-            element={
-              <>
-                <Header />
-                <LoginPage />
-              </>
-            }
-          ></Route>
-        </Routes>
-      </BrowserRouter>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<MainLayout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/companies" element={<CompanyListPage />} />
+          <Route path="/companies/:id" element={<CompanyDetailPage />} />
+          <Route path="/jobs" element={<JobListPage />} />
+          <Route path="/jobs/:id" element={<JobDetailPage />} />
+        </Route>
+        <Route
+          path="/register"
+          element={
+            <>
+              <RegisterHeader />
+              <RegisterPage />
+            </>
+          }
+        />
+        <Route
+          path="/login"
+          element={
+            <>
+              <Header />
+              <LoginPage />
+            </>
+          }
+        ></Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 

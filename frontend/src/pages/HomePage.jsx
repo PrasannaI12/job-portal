@@ -6,25 +6,24 @@ import { Link } from "react-router-dom";
 const HomePage = () => {
   const companies = [
     {
-      image: "src/assets/Amazon_logo.png",
+      logoUrl: "/images/Amazon_logo.png",
       companyName: "Amazon",
-      companyOverview: "World's largest internet company.",
+      addDesc: "World's largest internet company.",
     },
     {
-      image: "src/assets/acn_logo.jpg",
+      logoUrl: "/images/acn_logo.jpg",
       companyName: "Accenture",
-      companyOverview: "Global leader in technology services.",
+      addDesc: "Global leader in technology services.",
     },
     {
-      image: "src/assets/Google__G__logo.svg",
+      logoUrl: "/images/Google__G__logo.svg",
       companyName: "Google",
-      companyOverview: "Trusted global solutions company.",
+      addDesc: "Trusted global solutions company.",
     },
     {
-      image: "src/assets/1280px-Infosys_logo.svg.webp",
+      logoUrl: "/images/1280px-Infosys_logo.svg.webp",
       companyName: "Infosys",
-      companyOverview:
-        "Global leader in next-gen digital services & consulting.",
+      addDesc: "Global leader in next-gen digital services & consulting.",
     },
   ];
 
@@ -53,7 +52,10 @@ const HomePage = () => {
       <h2 className={styles.headline}>Top companies hiring now</h2>
       <div className={styles["card-container"]}>
         {companies.map((company) => (
-          <CompanyCard key={company.title} company={company}></CompanyCard>
+          <CompanyCard
+            key={company.companyName}
+            company={company}
+          ></CompanyCard>
         ))}
       </div>
       <div id={styles["btn-container"]}>

@@ -11,7 +11,7 @@ const RegisterHeader = () => {
         <div className={`col-md-3 mb-2 mb-md-0 ${styles.logoDiv}`}>
           <Link to="/">
             <img
-              src="src\assets\job-search.png"
+              src="/images/job-search.png"
               alt="job-portal logo"
               className={styles.logo}
             />

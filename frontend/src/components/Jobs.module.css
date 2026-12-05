@@ -1,0 +1,30 @@
+.tabContent {
+  display: flex;
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+.headJobs {
+  margin: 24px 0;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 20px;
+  color: #121224;
+  height: 20px;
+}
+
+.tabContent .leftContainer {
+  flex: 0 0 700px;
+  min-width: 0;
+}
+
+.tabContent .leftContainer .listItem {
+  margin-bottom: 16px;
+  display: list-item;
+}
+
+.tabContent .rightContainer {
+  margin-top: 6px;
+  margin-left: 20px;
+  flex: 0 0 400px;
+}

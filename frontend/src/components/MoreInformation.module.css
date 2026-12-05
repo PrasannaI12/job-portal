@@ -1,0 +1,60 @@
+.moreInfo {
+  margin-top: 16px;
+  background: #fff;
+  box-shadow: 0 6px 12px rgba(30, 10, 58, .08);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.moreInfo .moreInfoTitle {
+  color: #121224;
+  padding-bottom: 12px;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.moreInfo .items {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.moreInfo .infoItem {
+  width: 50%;
+  padding-top: 8px;
+  display: flex;
+}
+
+.moreInfo .keyLabel, .moreInfo .colon {
+  display: inline-block;
+  color: #121224;
+}
+
+.typ14Bold, .typ14Medium {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.typ14Bold {
+  font-weight: 700;
+}
+
+.typ14Medium {
+  font-weight: 500;
+}
+
+.moreInfo .colon {
+  margin-right: 4px;
+}
+
+.moreInfo .val {
+  color: #474d6a;
+}
+
+.moreInfo a {
+  color: #275df5;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 18px;
+  text-decoration: none;
+}

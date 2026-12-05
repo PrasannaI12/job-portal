@@ -5,15 +5,18 @@ import com.example.jobportal.entity.Company;
 import com.example.jobportal.entity.JobApplication;
 import com.example.jobportal.entity.JobPost;
 import com.example.jobportal.entity.User;
+import com.example.jobportal.repository.JobApplicationRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 @Component
 public class UserMapper {
     private final PasswordEncoder passwordEncoder;
+    private final JobApplicationRepository jobApplicationRepository;
 
-    public UserMapper(PasswordEncoder passwordEncoder) {
+    public UserMapper(PasswordEncoder passwordEncoder, JobApplicationRepository jobApplicationRepository) {
         this.passwordEncoder = passwordEncoder;
+        this.jobApplicationRepository = jobApplicationRepository;
     }
 
     //Entity -> Response DTO (for returning to UI)
@@ -49,7 +52,17 @@ public class UserMapper {
                 company.getHeadquarters(),
                 company.getWebsite(),
                 company.getEmployees(),
-                company.getLocation()
+                company.getLocation(),
+                company.getLogoUrl(),
+                company.getRating(),
+                company.getReviewCount(),
+                company.getAddDesc(),
+                company.getBannerUrl(),
+                company.getTagLine(),
+                company.getTags(),
+                company.getFollowers(),
+                company.getFounded(),
+                company.getVideoId()
         );
     }
 
@@ -62,10 +75,23 @@ public class UserMapper {
         company.setWebsite(dto.website());
         company.setEmployees(dto.employees());
         company.setLocation(dto.location());
+        company.setLogoUrl(dto.logoUrl());
+        company.setRating(dto.rating());
+        company.setReviewCount(dto.reviewCount());
+        company.setAddDesc(dto.addDesc());
+        company.setBannerUrl(dto.bannerUrl());
+        company.setTagLine(dto.tagLine());
+        company.setTags(dto.tags());
+        company.setFollowers(dto.followers());
+        company.setFounded(dto.founded());
+        company.setVideoId(dto.videoId());
         return company;
     }
 
     public JobPostResponseDto toDto(JobPost jobPost) {
+        Company company = jobPost.getCompany();
+        long applicantCount = jobApplicationRepository.countByJobPostId(jobPost.getId());
+
         return new JobPostResponseDto(
                 jobPost.getId(),
                 jobPost.getTitle(),
@@ -74,7 +100,24 @@ public class UserMapper {
                 jobPost.getEmploymentType(),
                 jobPost.getEducation(),
                 jobPost.getSalary(),
-                jobPost.getLocation()
+                jobPost.getLocation(),
+                jobPost.getExperience(),
+                jobPost.getOpening(),
+                jobPost.getRolesAndResponsibilities(),
+                jobPost.getMustHave(),
+                jobPost.getRole(),
+                jobPost.getIndustryType(),
+                jobPost.getDepartment(),
+                jobPost.getRoleCategory(),
+                jobPost.getCreatedAt(),
+                applicantCount,
+                company.getId(),
+                company.getCompanyName(),
+                company.getLogoUrl(),
+                company.getRating(),
+                company.getReviewCount(),
+                company.getCompanyOverview(),
+                company.getLocation()
         );
     }
 
@@ -87,6 +130,14 @@ public class UserMapper {
         jobPost.setEducation(dto.education());
         jobPost.setSalary(dto.salary());
         jobPost.setLocation(dto.location());
+        jobPost.setExperience(dto.experience());
+        jobPost.setOpening(dto.openings());
+        jobPost.setRolesAndResponsibilities(dto.rolesAndResponsibilities());
+        jobPost.setMustHave(dto.mustHave());
+        jobPost.setRole(dto.role());
+        jobPost.setIndustryType(dto.industryType());
+        jobPost.setDepartment(dto.department());
+        jobPost.setRoleCategory(dto.roleCategory());
         return jobPost;
     }
 

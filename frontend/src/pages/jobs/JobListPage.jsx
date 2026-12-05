@@ -5,7 +5,7 @@ import axios from "axios";
 import api from "../../api/axios";
 
 const JobListPage = () => {
-  const dummyJobs = [
+  /*const dummyJobs = [
     {
       id: 1,
       title: "Financial Controller",
@@ -27,47 +27,48 @@ const JobListPage = () => {
       description:
         "Basic knowledge of Financial Processes & financial statements",
     },
-  ];
+  ];*/
 
-  // const [jobs, setJobs] = useState([]);
-  // const [loading, setLoading] = useState(true);
-  // const [error, setError] = useState(null);
+  const [jobs, setJobs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // useEffect(() => {
-  //   const controller = new AbortController();
+  useEffect(() => {
+    const controller = new AbortController();
 
-  //   const fetchJobs = async () => {
-  //     try {
-  //       setLoading(true);
-  //       const response = await api.get("/jobs", {
-  //         signal: controller.signal,
-  //       });
-  //       setJobs(response.data);
-  //     } catch (err) {
-  //       if (!axios.isCancel(err)) {
-  //         setError(err.response?.data?.message || err.message);
-  //       }
-  //     } finally {
-  //       if (!controller.signal.aborted) {
-  //         setLoading(false);
-  //       }
-  //     }
-  //   };
-  //   fetchJobs();
+    const fetchJobs = async () => {
+      try {
+        setLoading(true);
+        const response = await api.get("/jobs", {
+          signal: controller.signal,
+        });
+        setJobs(response.data);
+      } catch (err) {
+        if (!axios.isCancel(err)) {
+          setError(err.response?.data?.message || err.message);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    };
+    fetchJobs();
 
-  //   return () => controller.abort();
-  // }, []);
+    return () => controller.abort();
+  }, []);
 
-  // if (loading) return <p>Loading jobs...</p>;
-  // if (error) return <p>Error: {error}</p>;
+  if (loading) return <p className="text-center my-5">Loading jobs...</p>;
+  if (error)
+    return <p className="text-danger text-center my-5">Error: {error}</p>;
 
   return (
     <div className={styles.jobListingContainer}>
-      <span className={styles.jobsNum}>Showing {dummyJobs.length} Jobs</span>
+      <span className={styles.jobsNum}>Showing {jobs.length} Jobs</span>
       <ul style={{ listStyle: "none" }}>
-        {dummyJobs.map((job) => (
-          <li className={styles.listItem}>
-            <JobCard key={job.id} job={job} />
+        {jobs.map((job) => (
+          <li key={job.id} className={styles.listItem}>
+            <JobCard job={job} />
           </li>
         ))}
       </ul>

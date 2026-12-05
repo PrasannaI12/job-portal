@@ -1,0 +1,51 @@
+.aboutUs {
+  margin-top: 30px;
+  min-height: 280px;
+  box-sizing: border-box;
+  padding: 24px;
+  background-color: #fff;
+  box-shadow: 0 6px 12px rgba(30, 10, 58, .08);
+  border-radius: 20px;
+  height: 90px;
+}
+
+.aboutUs .aboutUsTitle {
+  color: #121224;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.aboutUs .contentContainer {
+  padding-top: 12px;
+}
+
+.aboutUs .contentContainer .videoContainer {
+  height: 200px;
+  width: 356px;
+  box-sizing: border-box;
+  border: 1px solid #e7e7f1;
+  float: left;
+  margin-right: 20px;
+  border-radius: 12px;
+}
+
+.aboutUs .contentContainer .videoContainer iframe {
+  border-radius: 12px;
+  height: 100%;
+  width: 100%;
+}
+
+.aboutUs .contentContainer .description {
+  color: #474d6a;
+  display: -webkit-box;
+  -webkit-line-clamp: 10;
+  line-clamp: 10;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 18px;
+}
+
