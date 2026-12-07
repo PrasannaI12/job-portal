@@ -3,31 +3,11 @@ import JobCard from "../../components/JobCard";
 import styles from "./JobListPage.module.css";
 import axios from "axios";
 import api from "../../api/axios";
+import { useSearchParams } from "react-router-dom";
 
 const JobListPage = () => {
-  /*const dummyJobs = [
-    {
-      id: 1,
-      title: "Financial Controller",
-      location: "Pune, Mumbai (All Areas)",
-      description:
-        "Basic knowledge of Financial Processes & financial statements",
-    },
-    {
-      id: 2,
-      title: "Financial Controller",
-      location: "Pune, Mumbai (All Areas)",
-      description:
-        "Basic knowledge of Financial Processes & financial statements",
-    },
-    {
-      id: 3,
-      title: "Financial Controller",
-      location: "Pune, Mumbai (All Areas)",
-      description:
-        "Basic knowledge of Financial Processes & financial statements",
-    },
-  ];*/
+  const [searchParams] = useSearchParams();
+  const keyword = searchParams.get("keyword" || "");
 
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -40,6 +20,7 @@ const JobListPage = () => {
       try {
         setLoading(true);
         const response = await api.get("/jobs", {
+          params: { keyword },
           signal: controller.signal,
         });
         setJobs(response.data);

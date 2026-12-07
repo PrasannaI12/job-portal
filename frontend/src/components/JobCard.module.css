@@ -47,7 +47,7 @@
   margin-right: 4px;
 }
 
-.compName {
+.row2 .compName {
   line-height: 26px;
   color: #474d6a;
   width: auto;
@@ -56,6 +56,40 @@
   font-weight: 700;
   font-size: 14px;
   text-decoration: none;
+  margin-right: 12px;
+}
+
+.row2 .ratingWrapper {
+  display: inline-flex;
+}
+
+.row2 .ratingWrapper .rating {
+  color: #657095;
+  margin-right: 5px;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 15px;
+}
+
+.row2 .ratingWrapper .reviews {
+  color: #657095;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 15px;
+  position: relative;
+  margin-left: 5px;
+}
+
+.row2 .ratingWrapper .reviews::before {
+  position: absolute;
+  height: 10px;
+  border: none;
+  width: 1px;
+  border-radius: 1px;
+  background: #e7e7f1;
+  top: 3px;
+  left: -5px;
+  content: "";
 }
 
 .row3 {

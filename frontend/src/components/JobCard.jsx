@@ -48,6 +48,15 @@ const JobCard = ({ job }) => {
     }
     return expStr.replaceAll(" ", "");
   }
+
+  const formatReview = () => {
+    let num = job.companyReviewCount;
+    if (num < 1000) {
+      return num;
+    }
+    return Math.round(num / 100 / 10) + "K";
+  };
+
   const exp = trimExp();
   const skills = job.requiredSkills;
 
@@ -71,6 +80,10 @@ const JobCard = ({ job }) => {
         <a href="#" className={styles.compName}>
           {job.companyName}
         </a>
+        <div className={styles.ratingWrapper}>
+          <span className={styles.rating}>⭐ {job.companyRating}</span>
+          <span className={styles.reviews}>{formatReview()} Reviews</span>
+        </div>
       </div>
       <div className={styles.row3}>
         <span className={styles.expWrap}>

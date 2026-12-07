@@ -36,6 +36,7 @@ public class JobPostController {
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) Long companyId
     ) {
+        System.out.println("keyword: " + keyword);
         return ResponseEntity.ok(jobPostService.getAllJobs(keyword, companyId));
     }
 
@@ -63,5 +64,11 @@ public class JobPostController {
     @PreAuthorize("hasRole('EMPLOYER')")
     public ResponseEntity<List<JobPostResponseDto>> getMyJobs(@AuthenticationPrincipal User employer) {
         return ResponseEntity.ok(jobPostService.getMyJobs(employer.getId()));
+    }
+
+    @GetMapping("/suggestions")
+    public ResponseEntity<List<String>> getSuggestions(@RequestParam String query) {
+        System.out.println("query: " + query);
+        return ResponseEntity.ok(jobPostService.getSearchSuggestions(query));
     }
 }

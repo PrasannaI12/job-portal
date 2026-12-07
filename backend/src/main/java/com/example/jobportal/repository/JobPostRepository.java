@@ -26,4 +26,21 @@ public interface JobPostRepository extends JpaRepository<JobPost, Long> {
               )
             """, nativeQuery = true)
     List<JobPost> searchJobs(@Param("keyword") String keyword, @Param("companyId") Long companyId);
+
+    @Query(value = """
+            SELECT DISTINCT suggestion FROM (
+                SELECT j.title AS suggestion
+                FROM job_posts j
+                WHERE LOWER(j.title) LIKE LOWER(CONCAT('%', :query, '%'))
+                UNION
+                SELECT c.company_name AS suggestion
+                FROM companies c
+                WHERE LOWER(c.company_name) LIKE LOWER(CONCAT('%', :query, '%'))
+                UNION
+                SELECT unnest(j.required_skills) AS suggestion
+                FROM job_posts j
+            ) AS all_suggestions
+            WHERE LOWER(suggestion) LIKE LOWER(CONCAT('%', :query, '%'))
+            """, nativeQuery = true)
+    List<String> findSearchSuggestions(@Param("query") String query);
 }

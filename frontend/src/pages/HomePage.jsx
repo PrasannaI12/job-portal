@@ -1,5 +1,5 @@
-import { IoSearchOutline } from "react-icons/io5";
 import CompanyCard from "../components/CompanyCard";
+import SearchBar from "../components/SearchBar";
 import styles from "./HomePage.module.css";
 import { Link } from "react-router-dom";
 
@@ -34,20 +34,7 @@ const HomePage = () => {
         <p id={styles.line}>5 lakh+ jobs for you to explore</p>
       </div>
       <div className={styles.wrapper}>
-        <div className={styles["search-bar"]}>
-          <IoSearchOutline />
-          <input
-            type="text"
-            placeholder="Enter skills / designations / companies"
-            className={styles["input-box"]}
-          />
-          <button
-            type="button"
-            className={`btn-solid theme-primary ${styles["search-btn"]}`}
-          >
-            Search
-          </button>
-        </div>
+        <SearchBar />
       </div>
       <h2 className={styles.headline}>Top companies hiring now</h2>
       <div className={styles["card-container"]}>

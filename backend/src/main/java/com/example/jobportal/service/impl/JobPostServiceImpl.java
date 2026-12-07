@@ -122,4 +122,13 @@ public class JobPostServiceImpl implements JobPostService {
                 map(mapper::toDto).
                 toList();
     }
+
+    @Override
+    public List<String> getSearchSuggestions(String query) {
+        if (query == null) {
+            return List.of();
+        }
+        return jobPostRepository.findSearchSuggestions(query.trim());
+    }
+
 }

@@ -18,4 +18,6 @@ public interface JobPostService {
     String deleteJob(Long userId, Long jobId);
 
     List<JobPostResponseDto> getMyJobs(Long userId);
+
+    List<String> getSearchSuggestions(String query);
 }

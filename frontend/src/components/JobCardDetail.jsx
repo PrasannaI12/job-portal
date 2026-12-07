@@ -22,7 +22,7 @@ const JobCardDetail = ({ job }) => {
       <div className={styles.headerContainer}>
         <div className={styles.topHead}>
           <header>
-            <h1 className={styles.headerTitle} title="Financial Controller">
+            <h1 className={styles.headerTitle} title={job.title}>
               {job.title}
             </h1>
           </header>
